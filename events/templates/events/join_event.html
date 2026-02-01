@@ -1,0 +1,184 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Token</title>
+    <link rel="stylesheet" href="{% static 'events/css/style.css' %}">
+    <meta http-equiv="refresh" content="10"> <!-- Optional: auto-refresh every 10s -->
+    <style>
+        /* Navbar */
+        .navbar {
+            width: 100%;
+            background: rgba(15, 15, 40, 0.9);
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 0 15px rgba(0, 249, 255, 0.3);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+        }
+        .navbar .logo {
+            font-size: 20px;
+            font-weight: bold;
+            color: #00f9ff;
+            text-decoration: none;
+            text-shadow: 0 0 10px #00f9ff, 0 0 18px #9b00ff;
+        }
+
+        /* Push content down (since navbar is fixed) */
+        .container {
+            margin-top: 100px;
+        }
+
+        /* Event heading */
+        .event-heading {
+            text-align: center;
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 25px;
+            text-shadow: 0 0 10px #9b00ff, 0 0 15px #00f9ff;
+        }
+    </style>
+</head>
+<body style="
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top left, #1b0030, #0a0f1f 70%);
+    color: #e6f7ff;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+">
+
+    <!-- ✅ Navbar -->
+    <nav class="navbar">
+        <a href="{% url 'landing' %}" class="logo">Queue System</a>
+    </nav>
+
+    <div class="container" style="width: 90%; max-width: 800px;">
+
+        <!-- 🔹 Event name heading -->
+        <h2 class="event-heading">{{ event.name }}</h2>
+
+        {% if not participant %}
+            <!-- Join Form -->
+            <form method="POST" action="">
+                {% csrf_token %}
+                <div style="margin-bottom: 15px;">
+                    <label for="name" style="font-weight:bold;">Name:</label><br>
+                    <input id="name" name="name" type="text" required style="width: 100%; padding: 8px;" value="{{ request.session.user_name }}">
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label for="phone" style="font-weight:bold;">Phone (10 digits):</label><br>
+                    <input id="phone" name="phone" type="text" required pattern="\d{10}" title="Enter 10 digit phone number" style="width: 100%; padding: 8px;" value="{{ request.session.user_phone }}">
+                </div>
+                <button type="submit" style="
+                    background: linear-gradient(135deg, #9b00ff, #00f9ff);
+                    border: none; color: white; padding: 12px 20px; font-size: 1em; border-radius: 12px; cursor: pointer;
+                    box-shadow: 0 0 15px rgba(0, 249, 255, 0.4);
+                    transition: all 0.3s ease;
+                ">
+                    Join Event
+                </button>
+                {% if message %}
+                    <p style="color: #e67e22; margin-top: 10px;">{{ message }}</p>
+                {% endif %}
+            </form>
+        {% else %}
+            <!-- Token Display -->
+            <div style="
+                display: flex;
+                gap: 20px;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                margin-bottom: 20px;
+            ">
+                <!-- Current Token -->
+                <div style="
+                    flex: 1;
+                    padding: 30px;
+                    text-align: center;
+                    border-radius: 16px;
+                    background: linear-gradient(135deg, #0f1028, #1a0033);
+                    box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+                    border: 2px solid rgba(0, 249, 255, 0.3);
+                ">
+                    <div style="font-size: 1.2em; color: #00f9ff; margin-bottom: 10px;
+                                text-shadow: 0 0 8px #00f9ff, 0 0 15px #9b00ff;">
+                        ⏳ Current Token
+                    </div>
+                    <div style="font-size: 3em; font-weight: bold; color: #fff;
+                                text-shadow: 0 0 12px #9b00ff, 0 0 20px #00f9ff;">
+                        {% if current_participant %}
+                            {{ current_participant.token }}
+                        {% else %}
+                            0
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- My Token -->
+                <div style="
+                    flex: 1;
+                    padding: 30px;
+                    text-align: center;
+                    border-radius: 16px;
+                    background: linear-gradient(135deg, #0f1028, #1a0033);
+                    box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+                    border: 2px solid rgba(155, 0, 255, 0.6);
+                ">
+                    <div style="font-size: 1.2em; color: #00f9ff; margin-bottom: 10px;
+                                text-shadow: 0 0 8px #00f9ff, 0 0 15px #9b00ff;">
+                        🎟️ My Token
+                    </div>
+                    <div style="font-size: 3em; font-weight: bold; color: #fff;
+                                text-shadow: 0 0 12px #00f9ff, 0 0 20px #9b00ff;">
+                        {{ participant.token }}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Status Message -->
+            <div style="margin-top: 20px; padding: 20px; border-radius: 16px; text-align: center;
+                        background: rgba(20, 20, 50, 0.8);
+                        box-shadow: 0 0 20px rgba(155, 0, 255, 0.3);">
+                {% if current_participant and current_participant.token == participant.token %}
+                    <div style="font-size: 1.3em; font-weight: bold; color: #00f9ff;
+                                text-shadow: 0 0 10px #00f9ff;">
+                        ✅ It's your turn!
+                    </div>
+                {% else %}
+                    <div style="font-size: 1.3em; font-weight: bold; color: #e67e22;
+                                text-shadow: 0 0 8px #e67e22;">
+                        ⌛ Please wait for your turn
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Cancel Button -->
+            <div style="text-align: right; margin-top: 20px;">
+                <a href="{% url 'cancel_token' participant.id %}" style="
+                    display: inline-block;
+                    padding: 12px 25px;
+                    background: linear-gradient(135deg, #9b00ff, #00f9ff);
+                    color: #fff;
+                    border-radius: 12px;
+                    font-size: 1em;
+                    font-weight: bold;
+                    text-decoration: none;
+                    cursor: pointer;
+                    box-shadow: 0 0 15px rgba(0, 249, 255, 0.4);
+                    transition: all 0.3s ease;
+                ">
+                    ❌ Cancel My Token
+                </a>
+            </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>

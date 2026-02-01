@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Join Event</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'events/css/style.css' %}">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="{% url 'landing' %}" class="logo">Queue System</a>
+</nav>
+
+    <div class="container">
+        <h2>Join Event</h2>
+        {% if message %}
+            <p style="color:red;">{{ message }}</p>
+        {% endif %}
+        <form method="post">
+            {% csrf_token %}
+            <label for="event_link">Enter Event Link or scan QR code:</label>
+            <input type="text" name="event_link" id="event_link" placeholder="Paste event link here">
+            <button type="submit">Join Event</button>
+        </form>
+        <p>Or scan the QR code on the event page with your phone to join automatically.</p>
+    </div>
+</body>
+</html>

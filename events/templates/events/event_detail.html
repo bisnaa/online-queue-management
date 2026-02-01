@@ -1,0 +1,215 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ event.name }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0; 
+            padding: 0; 
+            background-color: #0a0f1f;
+            color: #e6f7ff;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #1a0033;
+            padding: 12px 20px;
+        }
+        .navbar .logo {
+            color: #00f9ff;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: bold;
+            text-shadow: 0 0 5px #00f9ff, 0 0 10px #9b00ff;
+        }
+
+        /* Container */
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            background: #1f0033;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,255,255,0.2);
+        }
+
+        /* Headings */
+        h1, h3 {
+            text-align: center;
+            margin: 10px 0;
+        }
+        h1 {
+            color: #00f9ff;
+            text-shadow: 0 0 5px #00f9ff, 0 0 10px #9b00ff;
+        }
+        h3 {
+            color: #9b00ff;
+            text-shadow: 0 0 5px #9b00ff;
+        }
+
+        /* Photo + QR Layout */
+        .event-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .event-photo img {
+            width: 300px;
+            border-radius: 6px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+            margin-top: 50px;   /* 👈 pushes the photo down */
+            margin-bottom: 20px; /* optional spacing below */
+            margin-left: 30px; 
+        }
+
+
+        .event-qr {
+            text-align: center;
+            flex: 1;
+            margin-left: 20px; 
+        }
+        .event-qr img {
+            width: 200px;
+            margin-bottom: 10px;
+            margin-left: 20px; 
+        }
+        .event-link a {
+            color: #00f9ff;
+            text-decoration: none;
+        }
+        .event-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* Description */
+           .event-description { 
+            margin-left: 30px;     
+            text-align: left;  
+        }
+
+
+        /* Participants Card */
+        .card {
+            background: #0a0f1f;
+            padding: 15px;
+            border-radius: 6px;
+            box-shadow: 0 2px 6px rgba(0,255,255,0.2);
+            margin-top: 20px;
+        }
+        .card h2 {
+            margin-top: 0;
+            color: #00f9ff;
+            text-shadow: 0 0 5px #00f9ff;
+            text-align: center;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        table th, table td {
+            border: 1px solid #333;
+            padding: 8px;
+            text-align: center;
+        }
+        table th {
+            background: #1a0033;
+            color: #00f9ff;
+        }
+        button, a.action-btn {
+            padding: 6px 10px;
+            border: none;
+            border-radius: 4px;
+            font-size: 13px;
+            cursor: pointer;
+            text-decoration: none;
+            color: #fff;
+        }
+        button {
+            background: #28a745;
+        }
+        button:hover {
+            background: #218838;
+        }
+        a.action-btn {
+            background: #dc3545;
+        }
+        a.action-btn:hover {
+            background: #c82333;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="{% url 'landing' %}" class="logo">Queue System</a>
+</nav>
+
+<div class="container">
+
+    <!-- Event Heading -->
+    <h1>{{ event.name }}</h1>
+    <h3>{{ event.sub_name }}</h3> <!-- optional second heading -->
+
+    <div class="event-info" style="text-align: center; margin-bottom: 20px;">
+    <p>📅 Date: {{ event.date }}</p>
+    <p>⏰ Time: {{ event.time|date:"h:i A" }}</p>
+</div>
+
+    <!-- Photo + QR code side by side -->
+    <div class="event-top">
+        <div class="event-photo">
+            <img src="{{ event.photo.url }}" alt="Event Photo">
+        </div>
+        <div class="event-qr">
+            {% if event.qr_code %}
+                <p>Scan QR Code to Join:</p>
+                <img src="{{ event.qr_code.url }}" alt="QR Code">
+            {% endif %}
+            {% if event.link %}
+                <p class="event-link">🔗 <a href="{{ event.link }}">{{ event.link }}</a></p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Description below photo + QR -->
+    <div class="event-description">
+        <p>{{ event.description }}</p>
+    </div>
+
+    <!-- Participants Card -->
+    <div class="card">
+        <h2>Participants / Tokens</h2>
+        {% if event.participants.all %}
+            <table>
+                <tr><th>Token</th><th>Name</th><th>Phone</th><th>Status</th><th>Actions</th></tr>
+                {% for p in event.participants.all %}
+                    <tr>
+                        <td>{{ p.token }}</td>
+                        <td>{{ p.name }}</td>
+                        <td>{{ p.phone }}</td>
+                        <td>{{ p.status }}</td>
+                        <td>
+                            {% if request.session.role == 'admin' %}
+                                {% if p.status != 'accepted' %}
+                                    <form method="post" action="{% url 'accept_token' p.id %}" style="display:inline;">
+                                        {% csrf_token %}
+                                        <button type="submit">Accept</button>
+                                    </form>
+                                {% endif %}
+                                <a href="{% url 'cancel_token' p.id %}" class="action-btn">Cancel</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </table>
+        {% else %}
+            <p>No participants yet.</p>
+        {% endif %}
+    </div>
+</div>
+</body>
+</html>

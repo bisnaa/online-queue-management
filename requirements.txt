@@ -1,0 +1,4 @@
+Django==4.2
+twilio==8.14.0
+qrcode==7.4
+Pillow==10.0.0

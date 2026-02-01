@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head><title>Login</title>
+{% load static %}
+    <link rel="stylesheet" href="{% static 'events/css/style.css' %}"></head>
+<body>
+
+<nav class="navbar">
+  <a href="{% url 'landing' %}" class="logo">Queue System</a>
+</nav>
+
+    <h1>Login</h1>
+    {% if message %}<p style="color:red;">{{ message }}</p>{% endif %}
+    <form method="post">
+        {% csrf_token %}
+        <label>Name: <input type="text" name="name" required></label><br>
+        <label>Phone: <input type="text" name="phone" required></label><br>
+        <label>Role:
+            <select name="role">
+                <option value="user">User</option>
+                <option value="admin">Admin</option>
+            </select>
+        </label><br>
+        <label>Admin Code (if admin): <input type="password" name="admin_code"></label><br>
+        <button type="submit">Login</button>
+    </form>
+</body>
+</html>

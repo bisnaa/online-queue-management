@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Login</title>
+    <link rel="stylesheet" href="{% static 'events/css/style.css' %}">
+    <style>
+        /* Navbar */
+        .navbar {
+            width: 100%;
+            background: rgba(15, 15, 40, 0.9);
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 0 15px rgba(0, 249, 255, 0.3);
+        }
+        .navbar .logo {
+            font-size: 20px;
+            font-weight: bold;
+            color: #00f9ff;
+            text-decoration: none;
+            text-shadow: 0 0 10px #00f9ff, 0 0 18px #9b00ff;
+        }
+    </style>
+</head>
+<body style="margin:0; padding:0; font-family:'Segoe UI',sans-serif; background:radial-gradient(circle at top left, #1b0030, #0a0f1f 70%); color:#e6f7ff; display:flex; justify-content:center; align-items:center; height:100vh; flex-direction:column;">
+
+<!-- ✅ Navbar -->
+<nav class="navbar">
+    <a href="{% url 'landing' %}" class="logo">Queue System</a>
+</nav>
+
+<!-- 🔑 Login Card -->
+<div style="max-width:450px; width:90%; background:rgba(15,15,40,0.85); padding:35px; border-radius:16px; box-shadow:0 0 40px rgba(0,255,255,0.2); backdrop-filter:blur(12px); text-align:center; margin-top:40px;">
+
+    <h1 style="margin-bottom:20px; color:#00f9ff; text-shadow:0 0 12px #00f9ff, 0 0 20px #9b00ff;">User Login</h1>
+
+    {% if message %}
+        <p style="color:#ff6b6b; margin-bottom:15px;">{{ message }}</p>
+    {% endif %}
+
+    <form method="post" style="display:flex; flex-direction:column; gap:15px; padding:25px; border-radius:12px; background:rgba(20,20,50,0.8); box-shadow:0 0 20px rgba(155,0,255,0.3);">
+        {% csrf_token %}
+
+        <input type="text" name="name" value="{{ name }}" placeholder="Name" required
+               style="width:100%; padding:12px; border-radius:8px; border:none; background:rgba(10,10,30,0.9); color:#fff; font-size:16px; outline:none; box-shadow:inset 0 0 8px rgba(0,249,255,0.3);">
+
+        <input type="text" name="phone" value="{{ phone }}" placeholder="Phone" required maxlength="10"
+               style="width:100%; padding:12px; border-radius:8px; border:none; background:rgba(10,10,30,0.9); color:#fff; font-size:16px; outline:none; box-shadow:inset 0 0 8px rgba(0,249,255,0.3);">
+
+        <button type="submit"
+                style="background:linear-gradient(135deg, #9b00ff, #00f9ff); color:#fff; border:none; padding:14px; font-size:16px; border-radius:10px; font-weight:bold; cursor:pointer; box-shadow:0 0 15px rgba(0,249,255,0.4); transition:all 0.3s ease;">
+            Continue
+        </button>
+    </form>
+
+    <p style="margin-top:15px;">
+        <a href="{% url 'landing' %}" style="color:#00f9ff; text-decoration:none; font-size:14px;">⬅ Back</a>
+    </p>
+</div>
+
+</body>
+</html>

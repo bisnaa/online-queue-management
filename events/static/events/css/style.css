@@ -1,0 +1,115 @@
+/* 🌐 Global Neon Styles for Queue System */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #e0e0e0;
+}
+
+/* 🔹 Card with glowing edges */
+.card {
+    background: rgba(0, 0, 0, 0.85);
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 0 40px rgba(0, 200, 255, 0.6), inset 0 0 10px rgba(0,200,255,0.2);
+    backdrop-filter: blur(14px);
+    width: 420px;
+    max-width: 95%;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 50px rgba(0, 200, 255, 0.8), inset 0 0 12px rgba(0,200,255,0.25);
+}
+
+/* 🔹 Headings */
+h1, h2, h3 {
+    color: #00f7ff;
+    text-shadow: 0 0 15px #00f7ff, 0 0 30px #00f7ff, 0 0 45px #00f7ff;
+    margin-bottom: 25px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* 🔹 Inputs */
+input, select, textarea {
+    width: 100%;
+    padding: 14px;
+    margin: 14px 0;
+    border-radius: 14px;
+    border: none;
+    outline: none;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-size: 16px;
+    box-shadow: inset 0 0 10px rgba(0, 200, 255, 0.45);
+    transition: all 0.3s ease;
+}
+input:focus, select:focus, textarea:focus {
+    box-shadow: 0 0 15px rgba(0, 200, 255, 0.8), inset 0 0 10px rgba(0, 200, 255, 0.5);
+}
+input::placeholder {
+    color: #bbb;
+}
+
+/* 🔹 Buttons */
+button, .btn {
+    width: 48%;
+    padding: 14px;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: bold;
+    background: linear-gradient(135deg, #8e2de2, #4a00e0);
+    color: white;
+    box-shadow: 0 0 25px rgba(142, 45, 226, 0.8);
+    transition: all 0.3s ease;
+}
+button:hover, .btn:hover {
+    transform: scale(1.08);
+    background: linear-gradient(135deg, #4a00e0, #8e2de2);
+    box-shadow: 0 0 35px rgba(0, 200, 255, 0.9);
+}
+
+/* 🔹 Navbar */
+.navbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.65);
+    padding: 14px 28px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 20px rgba(0, 200, 255, 0.6);
+    z-index: 1000;
+}
+.navbar a {
+    color: #00f7ff;
+    margin-left: 20px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+.navbar a:hover {
+    text-shadow: 0 0 20px #00f7ff, 0 0 40px #00f7ff;
+    color: #ffffff;
+}
+
+/* 🔹 Links */
+a {
+    color: #00f7ff;
+    text-decoration: none;
+    transition: 0.3s;
+}
+a:hover {
+    text-shadow: 0 0 15px #00f7ff;
+}
